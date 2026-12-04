@@ -7,7 +7,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Button } from '@nordicsemiconductor/pc-nrfconnect-shared';
 
-import { type FilterOptions } from './FirmwareFilter';
+export type FilterOptions = Record<string, string[]>;
 
 export default ({
     filterOptions,

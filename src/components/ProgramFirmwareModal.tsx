@@ -21,8 +21,8 @@ import { tmpdir } from 'os';
 import { join } from 'path';
 
 import * as fileActions from '../actions/fileActions';
-import FilterMenu from './FilterMenu';
-import FirmwareFilter, { type FilterOptions } from './FirmwareFilter';
+import FilterMenu, { type FilterOptions } from './FilterMenu';
+// import FirmwareFilter, { type FilterOptions } from './FirmwareFilter';
 
 interface GroupedFirmware {
     name: string;
@@ -36,7 +36,7 @@ const client = new FirmwareClient({
     directory: join(tmpdir(), 'pc-nrfconnect-programmer'),
 });
 
-const filterableKeys = ['device', 'type', 'name'];
+const filterableKeys = ['device', 'type'];
 
 type ModalStage = 'firmwareSelection' | 'versionSelection' | 'downloadFirmware';
 
