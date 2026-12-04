@@ -7,6 +7,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Button } from '@nordicsemiconductor/pc-nrfconnect-shared';
 
+import Checkbox from './Checkbox';
+
 export type FilterOptions = Record<string, string[]>;
 
 export default ({
@@ -75,12 +77,10 @@ export default ({
                                     {values.map(value => (
                                         <div
                                             key={value}
-                                            className="tw-mb-1 tw-flex tw-justify-start"
+                                            className="tw-mb-1 tw-flex tw-items-center tw-justify-start"
                                         >
-                                            <input
-                                                type="checkbox"
+                                            <Checkbox
                                                 id={value}
-                                                className="checked:tw-accent-nordicBlue-700"
                                                 disabled={
                                                     !visibleFilters[
                                                         key
