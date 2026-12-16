@@ -18,6 +18,7 @@ The following table lists the hardware platforms that you can program with the P
 | Nordic Thingy:91    | nRF9160  | PCA20035   | Yes (no on-board J-Link debugger) | No                         | Yes                      |
 | nRF9151 DK          | nRF9151  | PCA10171   | Yes                      | No                                  | No                       |
 | nRF9151 SMA DK      | nRF9151  | PCA10201   | Yes                      | No                                  | No                       |
+| nRF9251 DK          | nRF9251  | PCA10218   | Yes                      | No                                  | No                       |
 | nRF9131 DK          | nRF9131  | PCA10147   | Yes                      | No                                  | No                       |
 | nRF54LV10 DK        | nRF54LV10| PCA10188   | Yes                      | No                                  | No                       |
 | nRF54LS05 DK        | nRF54LS05| PCA10214   | Yes                      | No                                  | No                       |

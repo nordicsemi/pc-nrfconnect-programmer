@@ -2,6 +2,9 @@ tool:
 - name: Programmer app
   link: true
 sections:
+- name: December 2026
+  entries:
+  - "Added the nRF9251 DK to the [supported hardware section](index.md#supported-hardware)."
 - name: July 2026
   entries:
   - "Updated the [Programming Nordic Thingy prototyping platforms](programming_thingy.md) by removing the information about specific firmware files for programming; these files and their usage are described in the `CONTENTS.txt` file in each of the firmware ZIP archives."
