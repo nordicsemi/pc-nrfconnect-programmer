@@ -23,7 +23,7 @@ import {
     type ImageType,
     NrfutilDeviceLib,
 } from '@nordicsemiconductor/pc-nrfconnect-shared/nrfutil/device';
-import Crypto from 'crypto';
+import Crypto from 'node:crypto';
 import MemoryMap from 'nrf-intel-hex';
 
 import {

@@ -10,7 +10,7 @@ import {
     type AppThunk,
     logger,
 } from '@nordicsemiconductor/pc-nrfconnect-shared';
-import * as fs from 'fs';
+import * as fs from 'node:fs';
 
 import * as fileActions from './actions/fileActions';
 

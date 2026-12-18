@@ -11,9 +11,9 @@ import {
     ErrorDialogActions,
     logger,
 } from '@nordicsemiconductor/pc-nrfconnect-shared';
-import { readFile, stat, type Stats, statSync } from 'fs';
+import { readFile, stat, type Stats, statSync } from 'node:fs';
+import { basename } from 'node:path';
 import MemoryMap, { type MemoryMapTuple } from 'nrf-intel-hex';
-import { basename } from 'path';
 
 import {
     getDeviceDefinition as getDeviceDefinitionFromRedux,
