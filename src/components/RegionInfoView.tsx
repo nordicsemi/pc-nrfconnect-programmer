@@ -5,7 +5,7 @@
  */
 
 import React from 'react';
-import { basename } from 'path';
+import { basename } from 'node:path';
 
 import { hexpad8 } from '../util/hexpad';
 

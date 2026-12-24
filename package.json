@@ -47,8 +47,9 @@
         "prepare": "husky install"
     },
     "devDependencies": {
-        "@nordicsemiconductor/pc-nrfconnect-shared": "^263.0.0",
-        "@types/unzipper": "^0.10.11"
+        "@nordicsemiconductor/pc-nrfconnect-shared": "270.0.0",
+        "@types/unzipper": "^0.10.11",
+        "electron": "32.1.2"
     },
     "prettier": "@nordicsemiconductor/pc-nrfconnect-shared/config/prettier.config.js",
     "dependencies": {

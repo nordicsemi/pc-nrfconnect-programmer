@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: LicenseRef-Nordic-4-Clause
  */
 
-import { readFileSync } from 'fs';
+import { readFileSync } from 'node:fs';
 import MemoryMap, { type MemoryMaps } from 'nrf-intel-hex';
 
 import { defaultCore as CoreDefinition } from '../devices';

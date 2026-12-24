@@ -23,7 +23,7 @@ import {
 } from '@nordicsemiconductor/pc-nrfconnect-shared/nrfutil/device';
 import { type XReadOptions } from '@nordicsemiconductor/pc-nrfconnect-shared/nrfutil/device/xRead';
 import { setSelectedDeviceInfo } from '@nordicsemiconductor/pc-nrfconnect-shared/src/Device/deviceSlice';
-import fs from 'fs';
+import fs from 'node:fs';
 import MemoryMap, { type MemoryMaps } from 'nrf-intel-hex';
 
 import {
