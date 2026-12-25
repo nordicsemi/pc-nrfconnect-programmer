@@ -21,6 +21,7 @@ import {
 import { targetWritableKnown } from '../reducers/targetReducer';
 import { type RootState } from '../reducers/types';
 import { classifyFirmwareZip } from '../util/firmwareType';
+import logErrorIfTelemetryOff from '../util/logErrorIfTelemetryOff';
 import * as jlinkTargetActions from './jlinkTargetActions';
 import * as mcubootTargetActions from './mcubootTargetActions';
 import * as usbsdfuTargetActions from './usbsdfuTargetActions';
@@ -59,7 +60,11 @@ export const openDevice =
                 }
             }
         } catch (error) {
-            logger.error(describeError(error));
+            logger.error('Failed to load the device');
+            logErrorIfTelemetryOff(error);
+            // Already logged by shared:
+            // https://github.com/nordicsemi/pc-nrfconnect-shared/blob/v263/nrfutil/sandbox.ts#L363-L365
+            // https://github.com/nordicsemi/pc-nrfconnect-shared/blob/v263/src/telemetry/TelemetrySenderInRenderer.ts#L92-L95
         }
         dispatch(setDeviceBusy(false));
     };

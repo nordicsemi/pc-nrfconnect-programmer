@@ -7,7 +7,6 @@
 /* eslint-disable no-bitwise */
 
 import { logger } from '@nordicsemiconductor/pc-nrfconnect-shared';
-import { type DeviceCore } from '@nordicsemiconductor/pc-nrfconnect-shared/nrfutil/device';
 import MemoryMap, { type MemoryMaps, type Overlaps } from 'nrf-intel-hex';
 
 import { convertDeviceDefinitionToCoreArray } from './devices';
@@ -593,7 +592,6 @@ export const generateFileRegions = (
     memMaps: MemoryMaps<string>,
     coreDefinitions: CoreDefinition,
 ): Region[] => {
-    logger.info('Parse memory regions for file');
     const overlaps = MemoryMap.overlapMemoryMaps(memMaps);
     const regions = getRegionsFromOverlaps(overlaps, coreDefinitions);
 
@@ -602,10 +600,8 @@ export const generateFileRegions = (
 
 export const getCoreRegions = (
     memMap: MemoryMap,
-    name: DeviceCore,
     coreDefinitions: CoreDefinition,
 ): Region[] => {
-    logger.info(`Parse memory regions for ${name} core`);
     const overlaps = MemoryMap.overlapMemoryMaps([['', memMap]]);
     const regions = getRegionsFromOverlaps(overlaps, coreDefinitions);
 
@@ -627,10 +623,7 @@ export const getTargetRegions = (
 ): Region[] => {
     let regions: Region[] = [];
     convertDeviceDefinitionToCoreArray(deviceDefinition).forEach(c => {
-        regions = [
-            ...regions,
-            ...getCoreRegions(memMap, c.name, c.coreDefinitions),
-        ];
+        regions = [...regions, ...getCoreRegions(memMap, c.coreDefinitions)];
     });
     return regions;
 };

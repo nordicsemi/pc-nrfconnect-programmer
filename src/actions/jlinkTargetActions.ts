@@ -203,37 +203,41 @@ const batchLoggingCallbacks = <T>(
     message: string,
     onBegin?: () => void,
     onEnd?: (success: boolean, data?: T) => void,
-): BatchCallbacks<T> => ({
-    onTaskBegin: () => {
-        logger.info(message);
-        onBegin?.();
-    },
-    onTaskEnd: taskEnd => {
-        onEnd?.(taskEnd.result === 'success', taskEnd.data);
+): BatchCallbacks<T> => {
+    let lastStatus: string | undefined;
 
-        if (taskEnd.result === 'success') {
-            logger.info(`${message} completed`);
-        } else {
-            logger.error(
-                `Failed "${message.toLowerCase()}". Error:${
-                    taskEnd.error
-                        ? ` code: ${taskEnd.error.code}, description: ${taskEnd.error.description},`
-                        : ''
-                } message: ${taskEnd.message}`,
-            );
-        }
-    },
-    onException: () => {
-        onEnd?.(false);
-    },
-    onProgress: progress => {
-        const status = `${message.replace(
-            '.',
-            ':',
-        )} ${progress.totalProgressPercentage.toFixed(0)}%`;
-        logger.info(status);
-    },
-});
+    return {
+        onTaskBegin: () => {
+            logger.info(message);
+            onBegin?.();
+        },
+        onTaskEnd: taskEnd => {
+            onEnd?.(taskEnd.result === 'success', taskEnd.data);
+
+            if (taskEnd.result === 'success') {
+                logger.info(`${message} completed`);
+            } else {
+                // The error itself is already logged by shared:
+                // https://github.com/nordicsemi/pc-nrfconnect-shared/blob/v263/nrfutil/sandbox.ts#L363-L365
+                // https://github.com/nordicsemi/pc-nrfconnect-shared/blob/v263/src/telemetry/TelemetrySenderInRenderer.ts#L92-L95
+                logger.error(`Failed "${message.toLowerCase()}"`);
+            }
+        },
+        onException: () => {
+            onEnd?.(false);
+        },
+        onProgress: progress => {
+            const status = `${message.replace(
+                '.',
+                ':',
+            )} ${progress.totalProgressPercentage.toFixed(0)}%`;
+            // nrfutil often reports the same rounded percentage several times
+            if (status === lastStatus) return;
+            lastStatus = status;
+            logger.info(status);
+        },
+    };
+};
 
 const recoverOneCoreBatch =
     (

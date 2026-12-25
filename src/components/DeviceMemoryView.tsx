@@ -211,7 +211,7 @@ export default () => {
                 const coreInfo = coreDefinitions[name] as CoreDefinition;
                 const memMap = coreMemMaps[name] as MemoryMap;
                 if (memMap) {
-                    return getCoreRegions(memMap, name, coreInfo);
+                    return getCoreRegions(memMap, coreInfo);
                 }
                 return [];
             })
