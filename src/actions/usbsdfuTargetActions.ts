@@ -7,7 +7,6 @@
 import {
     type AppThunk,
     defaultInitPacket,
-    describeError,
     type Device,
     type DfuImage,
     FwType,
@@ -42,6 +41,7 @@ import {
 } from '../reducers/usbSdfuReducer';
 import { getDeviceInfoByUSB, NordicFwIds } from '../util/devices';
 import { type DeviceDefinition } from '../util/deviceTypes';
+import logErrorIfTelemetryOff from '../util/logErrorIfTelemetryOff';
 import {
     defaultRegion,
     getSoftDeviceId,
@@ -92,12 +92,22 @@ export const refreshMemoryLayout =
             switchToBootloaderMode(
                 device,
                 async deviceInBootLoader => {
-                    const fwInfo = await NrfutilDeviceLib.getFwInfo(
-                        deviceInBootLoader,
-                        undefined,
-                        undefined,
-                        abortController,
-                    );
+                    let fwInfo;
+                    try {
+                        fwInfo = await NrfutilDeviceLib.getFwInfo(
+                            deviceInBootLoader,
+                            undefined,
+                            undefined,
+                            abortController,
+                        );
+                    } catch (error) {
+                        // The error itself is already logged by shared:
+                        // https://github.com/nordicsemi/pc-nrfconnect-shared/blob/v263/nrfutil/sandbox.ts#L363-L365
+                        // https://github.com/nordicsemi/pc-nrfconnect-shared/blob/v263/src/telemetry/TelemetrySenderInRenderer.ts#L92-L95
+                        logger.error('Failed to read the firmware information');
+                        logErrorIfTelemetryOff(error);
+                        return;
+                    }
                     dispatch(
                         updateCoreOperations({
                             core: 'Application',
@@ -185,11 +195,13 @@ export const refreshMemoryLayout =
                     );
                 },
                 error => {
-                    logger.error(
-                        `Error when fetching device versions: ${describeError(
-                            error,
-                        )}`,
-                    );
+                    // Already logged by shared, both when the device does not come back in time:
+                    // https://github.com/nordicsemi/pc-nrfconnect-shared/blob/v263/src/Device/deviceLister.ts#L118-L122
+                    // and when nrfutil fails to switch the mode:
+                    // https://github.com/nordicsemi/pc-nrfconnect-shared/blob/v263/nrfutil/sandbox.ts#L363-L365
+                    // https://github.com/nordicsemi/pc-nrfconnect-shared/blob/v263/src/telemetry/TelemetrySenderInRenderer.ts#L92-L95
+                    // The timeout is passed as a string and always logged, so only nrfutil errors need the fallback
+                    if (error instanceof Error) logErrorIfTelemetryOff(error);
                 },
             ),
         );
@@ -506,9 +518,10 @@ export const operateDFU = async (
     inputDfuImages: DfuImage[],
     onProgress: (progress: Progress) => void,
 ) => {
-    const zipBuffer = await sdfuOperations.createDfuZipBuffer(inputDfuImages);
-
     try {
+        const zipBuffer =
+            await sdfuOperations.createDfuZipBuffer(inputDfuImages);
+
         await NrfutilDeviceLib.program(
             device,
             { buffer: zipBuffer, type: 'zip' },
@@ -520,11 +533,13 @@ export const operateDFU = async (
 
         logger.info('All dfu images have been written to the target device');
     } catch (error) {
+        // The error itself is already logged by shared:
+        // https://github.com/nordicsemi/pc-nrfconnect-shared/blob/v263/nrfutil/sandbox.ts#L363-L365
+        // https://github.com/nordicsemi/pc-nrfconnect-shared/blob/v263/src/telemetry/TelemetrySenderInRenderer.ts#L92-L95
+        logger.error('Failed to write to the target device');
+        logErrorIfTelemetryOff(error);
         if (nrfdlErrorSdfuExtSdVersionFailure(error)) {
-            logger.error('Failed to write to the target device');
             logger.error('The required SoftDevice version does not match');
-        } else {
-            logger.error(describeError(error));
         }
         throw error;
     }

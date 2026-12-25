@@ -6,7 +6,6 @@
 
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { logger } from '@nordicsemiconductor/pc-nrfconnect-shared';
 import { type DeviceCore } from '@nordicsemiconductor/pc-nrfconnect-shared/nrfutil/device';
 
 import { updateTargetWritable } from '../actions/targetActions';
@@ -92,7 +91,6 @@ export default () => {
                 const name = core as DeviceCore;
                 const coreInfo = coreDefinitions[name] as CoreDefinition;
 
-                logger.info(`Update files regions according to ${name} core`);
                 const allRegions = generateFileRegions(memMaps, coreInfo);
                 const validRegions = allRegions.filter(
                     r =>

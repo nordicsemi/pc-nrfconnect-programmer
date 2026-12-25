@@ -12,7 +12,6 @@ import {
     Alert,
     clearConfirmBeforeClose,
     clearWaitForDevice,
-    describeError,
     DialogButton,
     GenericDialog,
     logger,
@@ -116,7 +115,9 @@ Are you sure you want to continue?`,
             setWritingSucceed(true);
         } catch (e) {
             const error = e as Error;
-            logger.error(`Failed to write: ${describeError(error)}`);
+            // operateDFU logs that writing failed, shared logs the error itself:
+            // https://github.com/nordicsemi/pc-nrfconnect-shared/blob/v263/nrfutil/sandbox.ts#L363-L365
+            // https://github.com/nordicsemi/pc-nrfconnect-shared/blob/v263/src/telemetry/TelemetrySenderInRenderer.ts#L92-L95
             dispatch(refreshMemoryLayout(device));
             setWritingFailError(error.message);
             setWritingFail(true);

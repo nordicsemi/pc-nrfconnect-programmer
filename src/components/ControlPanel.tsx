@@ -43,6 +43,7 @@ import { getAutoRead, getAutoReset } from '../reducers/settingsReducer';
 import { getIsWritable } from '../reducers/targetReducer';
 import { convertDeviceDefinitionToCoreArray } from '../util/devices';
 import { DeviceFamily } from '../util/deviceTypes';
+import logErrorIfTelemetryOff from '../util/logErrorIfTelemetryOff';
 
 const useRegisterDragEvents = () => {
     const dispatch = useDispatch();
@@ -248,9 +249,14 @@ const ControlPanel = () => {
 Closing application right now might result in some unknown behavior and might also brick the device.
 Are you sure you want to continue?`,
                                 },
-                                dispatch(
-                                    jlinkTargetActions.recover(device),
-                                ).finally(() => dispatch(setDeviceBusy(false))),
+                                dispatch(jlinkTargetActions.recover(device))
+                                    .catch(error => {
+                                        logErrorIfTelemetryOff(error);
+                                        throw error;
+                                    })
+                                    .finally(() =>
+                                        dispatch(setDeviceBusy(false)),
+                                    ),
                             ),
                         );
                     }}
@@ -284,7 +290,14 @@ Are you sure you want to continue?`,
                                 },
                                 dispatch(
                                     jlinkTargetActions.recoverAndWrite(device),
-                                ).finally(() => dispatch(setDeviceBusy(false))),
+                                )
+                                    .catch(error => {
+                                        logErrorIfTelemetryOff(error);
+                                        throw error;
+                                    })
+                                    .finally(() =>
+                                        dispatch(setDeviceBusy(false)),
+                                    ),
                             ),
                         );
                     }}
@@ -342,8 +355,8 @@ Are you sure you want to continue?`,
                                     jlinkTargetActions.resetDevice(device),
                                 );
                             }
-                        } catch {
-                            /* empty */
+                        } catch (error) {
+                            logErrorIfTelemetryOff(error);
                         }
                         dispatch(setDeviceBusy(false));
                     }}
@@ -399,8 +412,8 @@ Are you sure you want to continue?`,
                         dispatch(setDeviceBusy(true));
                         try {
                             await dispatch(jlinkTargetActions.read(device));
-                        } catch {
-                            /* empty */
+                        } catch (error) {
+                            logErrorIfTelemetryOff(error);
                         }
                         dispatch(setDeviceBusy(false));
                     }}
