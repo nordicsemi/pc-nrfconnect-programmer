@@ -1,3 +1,11 @@
+## 4.8.2 - Unreleased
+
+### Fixed
+
+- Issue with duplicate entries in the log.
+- Issue where the details of some errors, were missing from the log when
+  telemetry was turned off.
+
 ## 4.8.1 - 2026-11-11
 
 ### Fixed
